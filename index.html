@@ -7,190 +7,57 @@
 <meta name="description" content="Calculadora de sensibilidade para PUBG Mobile — Calculadora de Bart.">
 <title>Calculadora de Bart — PUBG Mobile</title>
 <style>
-:root{color-scheme:dark;--bg:#10120e;--panel:#1b1f17;--panel2:#23291d;--line:#39412c;--text:#f1f2e8;--muted:#a4aa91;--accent:#e5bd27;--accent2:#f3d85c;--danger:#ff9a86;--good:#a8d69a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#252b1b 0,#10120e 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{width:min(100%,760px);margin:auto;padding:22px 16px 52px}
-header{display:flex;align-items:center;gap:13px;margin:4px 0 22px}
-.logo{width:52px;height:52px;border:2px solid var(--accent);border-radius:15px;display:grid;place-items:center;color:var(--accent);font-size:26px;font-weight:900;box-shadow:0 0 24px #e5bd2722}
-h1{font-size:clamp(24px,6vw,32px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.8px}
-.subtitle{margin:5px 0 0;color:var(--muted);font-size:13px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.card{background:linear-gradient(145deg,#20251a,#171a13);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 10px 30px #0003}
-.card h2{font-size:18px;margin:0 0 5px;letter-spacing:-.3px}
-.desc{color:var(--muted);font-size:12px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.field{min-width:0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px}
-input,select{width:100%;min-height:44px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#10130e;color:var(--text);font:inherit;outline:none}
-input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px #e5bd2722}
-input[type=number]{font-variant-numeric:tabular-nums}
-.full{grid-column:1/-1}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
-.section-title h2{margin:0}
-.tag{font-size:10px;color:#17190e;background:var(--accent);padding:4px 8px;border-radius:99px;font-weight:900}
-.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.scope{background:#11140e;border:1px solid #303827;border-radius:11px;padding:10px}
-.scope label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:5px}
-.scope input{font-size:18px;font-weight:850;text-align:center;padding:8px}
-.scope small{display:block;color:var(--muted);font-size:10px;text-align:center;margin-top:3px}
-.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
-button{border:0;border-radius:11px;padding:13px 12px;font:inherit;font-weight:850;cursor:pointer}
-.primary{background:var(--accent);color:#17190e}.secondary{background:#303827;color:var(--text);border:1px solid #465038}
-button:active{transform:scale(.99)}
-.weapon{border:1px solid #333b29;border-radius:12px;margin:9px 0;overflow:hidden}
-.weapon summary{cursor:pointer;padding:12px 13px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.weapon summary::-webkit-details-marker{display:none}
-.weapon summary:after{content:"＋";color:var(--accent)}
-.weapon[open] summary:after{content:"−"}
-.weapon-content{padding:0 10px 12px}
-.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.val{background:#11140e;border-radius:8px;padding:7px 3px;text-align:center}
-.val span{display:block;color:var(--muted);font-size:10px}
-.val b{font-size:16px;font-variant-numeric:tabular-nums}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.notice{border-left:3px solid var(--accent);padding:9px 11px;background:#292717;border-radius:0 9px 9px 0;color:#e8e2bd;font-size:12px;margin:10px 0}
-#status{min-height:20px;color:var(--good);font-size:12px;margin:7px 0}
-#sharelink{font-size:12px;min-height:68px;resize:vertical}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
-.toggle{display:flex;align-items:center;gap:9px;color:var(--text);font-size:13px;font-weight:700;margin:10px 0}
-.toggle input{width:19px;min-height:19px;accent-color:var(--accent)}
-@media(min-width:600px){.scope-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{color-scheme:dark;--bg:#10120e;--panel:#1b1f17;--line:#39412c;--text:#f1f2e8;--muted:#a4aa91;--accent:#e5bd27;--accent2:#f3d85c;--good:#a8d69a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#252b1b 0,#10120e 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(100%,760px);margin:auto;padding:22px 16px 52px}header{display:flex;align-items:center;gap:13px;margin:4px 0 22px}.logo{width:52px;height:52px;border:2px solid var(--accent);border-radius:15px;display:grid;place-items:center;color:var(--accent);font-size:26px;font-weight:900}h1{font-size:clamp(24px,6vw,32px);line-height:1.05;margin:0;font-weight:900}.subtitle{margin:5px 0 0;color:var(--muted);font-size:13px}.pill{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent2);font-size:11px;font-weight:800}.card{background:linear-gradient(145deg,#20251a,#171a13);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 10px 30px #0003}.card h2{font-size:18px;margin:0 0 5px}.desc{color:var(--muted);font-size:12px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{min-width:0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px}input,select,textarea{width:100%;min-height:44px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#10130e;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px #e5bd2722}input[type=number]{font-variant-numeric:tabular-nums}.full{grid-column:1/-1}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.section-title h2{margin:0}.tag{font-size:10px;color:#17190e;background:var(--accent);padding:4px 8px;border-radius:99px;font-weight:900}.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.scope{background:#11140e;border:1px solid #303827;border-radius:11px;padding:10px}.scope label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:5px}.scope input{font-size:18px;font-weight:850;text-align:center;padding:8px}.scope small{display:block;color:var(--muted);font-size:10px;text-align:center;margin-top:3px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}button{border:0;border-radius:11px;padding:13px 12px;font:inherit;font-weight:850;cursor:pointer}.primary{background:var(--accent);color:#17190e}.secondary{background:#303827;color:var(--text);border:1px solid #465038}.weapon{border:1px solid #333b29;border-radius:12px;margin:9px 0;overflow:hidden}.weapon summary{cursor:pointer;padding:12px 13px;font-weight:800;list-style:none;display:flex;justify-content:space-between}.weapon summary:after{content:"＋";color:var(--accent)}.weapon[open] summary:after{content:"−"}.weapon-content{padding:0 10px 12px}.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.val{background:#11140e;border-radius:8px;padding:7px 3px;text-align:center}.val span{display:block;color:var(--muted);font-size:10px}.val b{font-size:16px;font-variant-numeric:tabular-nums}.note{font-size:12px;color:var(--muted);line-height:1.5}.notice{border-left:3px solid var(--accent);padding:9px 11px;background:#292717;border-radius:0 9px 9px 0;color:#e8e2bd;font-size:12px;margin:10px 0}#status{min-height:20px;color:var(--good);font-size:12px;margin:7px 0}#sharelink{font-size:12px;min-height:68px;resize:vertical}.toggle{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;margin:10px 0}.toggle input{width:19px;min-height:19px;accent-color:var(--accent)}footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}@media(min-width:600px){.scope-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header>
-  <div class="logo">B</div>
-  <div><h1>Calculadora de Bart</h1><p class="subtitle">PUBG MOBILE • Monte, ajuste e compartilhe seu perfil</p></div>
-</header>
-<div class="pill">● ferramenta independente • versão 1.0</div>
-
-<section class="card">
-  <h2>Seu perfil</h2><p class="desc">Identifique a configuração para organizar e compartilhar.</p>
-  <div class="grid three">
-    <div class="field"><label for="device">Aparelho</label><select id="device"><option>iPhone</option><option>Android</option><option>Tablet</option><option>Outro</option></select></div>
-    <div class="field"><label for="fps">FPS</label><select id="fps"><option>30 FPS</option><option>40 FPS</option><option>60 FPS</option><option>90 FPS</option><option selected>120 FPS</option><option>144 FPS</option><option>Outro</option></select></div>
-    <div class="field"><label for="fingers">Dedos</label><select id="fingers"><option>2 dedos</option><option selected>3 dedos</option><option>4 dedos</option><option>5 dedos</option><option>6 dedos</option></select></div>
-    <div class="field"><label for="gyro">Giroscópio</label><select id="gyro"><option value="off">Desativado</option><option value="scope">Ao abrir a mira</option><option value="always">Sempre ativado</option></select></div>
-    <div class="field"><label for="nickname">Nome do perfil</label><input id="nickname" maxlength="32" placeholder="Ex.: Minha configuração"></div>
-  </div>
-</section>
-
-<section class="card">
-  <div class="section-title"><h2>🔭 Câmera</h2><span class="tag">EDITÁVEL</span></div>
-  <p class="desc">Velocidade de movimentação da câmera sem disparar.</p>
-  <div class="scope-grid" id="camera"></div>
-</section>
-
-<section class="card">
-  <div class="section-title"><h2>🎯 ADS</h2><span class="tag">EDITÁVEL</span></div>
-  <p class="desc">Sensibilidade durante o disparo, ao arrastar a tela.</p>
-  <div class="scope-grid" id="ads"></div>
-</section>
-
-<section class="card">
-  <div class="section-title"><h2>🌀 Giroscópio</h2><span class="tag">EDITÁVEL</span></div>
-  <p class="desc">Valores independentes para controlar a mira inclinando o aparelho.</p>
-  <label class="toggle"><input type="checkbox" id="gyroAdsEnabled" checked> Usar valores separados para ADS do giroscópio</label>
-  <div class="scope-grid" id="gyroValues"></div>
-  <div id="gyroAdsBlock"><h3 style="font-size:14px;margin:16px 0 9px">Giroscópio ADS</h3><div class="scope-grid" id="gyroAds"></div></div>
-</section>
-
-<section class="card">
-  <div class="section-title"><h2>🔫 Cálculo por armas</h2><span class="tag">PROPORCIONAL</span></div>
-  <p class="desc">Ajuste o Red Dot da M416. Os grupos abaixo são recalculados com a proporção da tabela original.</p>
-  <div class="grid">
-    <div class="field full"><label for="redDot">Red Dot da M416 (referência geral)</label><input id="redDot" type="number" min="1" max="300" value="50" inputmode="numeric"></div>
-  </div>
-  <div id="weaponResults"></div>
-  <p class="note">Os valores-base dos grupos de armas foram preservados do arquivo original enviado. Valores acima de 300 são limitados ao máximo permitido pela calculadora.</p>
-</section>
-
-<section class="card">
-  <h2>📤 Salvar e compartilhar</h2>
-  <p class="desc">Gere um link que abre este perfil com os mesmos valores. O link pode ser enviado pelo WhatsApp ou Discord.</p>
-  <div class="btnrow">
-    <button class="primary" id="makeLink">Gerar link do perfil</button>
-    <button class="secondary" id="copyText">Copiar resumo</button>
-  </div>
-  <textarea id="sharelink" readonly placeholder="Seu link compartilhável aparecerá aqui."></textarea>
-  <div class="btnrow">
-    <button class="secondary" id="shareNative">Compartilhar...</button>
-    <button class="secondary" id="reset">Restaurar exemplo</button>
-  </div>
-  <div id="status" role="status"></div>
-</section>
+<header><div class="logo">B</div><div><h1>Calculadora de Bart</h1><p class="subtitle">PUBG MOBILE • Monte, ajuste e compartilhe seu perfil</p></div></header>
+<div class="pill">● ferramenta independente • versão 1.1</div>
+<section class="card"><h2>Seu perfil</h2><p class="desc">Identifique a configuração para organizar e compartilhar.</p><div class="grid three">
+<div class="field"><label for="device">Aparelho</label><select id="device"><option>iPhone</option><option>Android</option><option>Tablet</option><option>Outro</option></select></div>
+<div class="field"><label for="fps">FPS</label><select id="fps"><option>30 FPS</option><option>40 FPS</option><option>60 FPS</option><option>90 FPS</option><option selected>120 FPS</option><option>144 FPS</option><option>Outro</option></select></div>
+<div class="field"><label for="fingers">Dedos</label><select id="fingers"><option>2 dedos</option><option selected>3 dedos</option><option>4 dedos</option><option>5 dedos</option><option>6 dedos</option></select></div>
+<div class="field"><label for="gyro">Giroscópio</label><select id="gyro"><option value="off">Desativado</option><option value="scope">Ao abrir a mira</option><option value="always">Sempre ativado</option></select></div>
+<div class="field"><label for="nickname">Nome do perfil</label><input id="nickname" maxlength="32" placeholder="Ex.: Minha configuração"></div></div></section>
+<section class="card"><div class="section-title"><h2>🔭 Câmera</h2><span class="tag">EDITÁVEL</span></div><p class="desc">Velocidade de movimentação da câmera sem disparar.</p><div class="scope-grid" id="camera"></div></section>
+<section class="card"><div class="section-title"><h2>🎯 ADS</h2><span class="tag">EDITÁVEL</span></div><p class="desc">Sensibilidade durante o disparo, ao arrastar a tela.</p><div class="scope-grid" id="ads"></div></section>
+<section class="card"><div class="section-title"><h2>🌀 Giroscópio</h2><span class="tag">EDITÁVEL</span></div><p class="desc">Valores independentes para controlar a mira inclinando o aparelho.</p><label class="toggle"><input type="checkbox" id="gyroAdsEnabled" checked> Usar valores separados para ADS do giroscópio</label><div class="scope-grid" id="gyroValues"></div><div id="gyroAdsBlock"><h3 style="font-size:14px;margin:16px 0 9px">Giroscópio ADS</h3><div class="scope-grid" id="gyroAds"></div></div></section>
+<section class="card"><div class="section-title"><h2>🔫 Cálculo por armas</h2><span class="tag">PROPORCIONAL</span></div><p class="desc">Ajuste o Red Dot da M416 entre 0 e 100. Os grupos abaixo são recalculados proporcionalmente.</p><div class="grid"><div class="field full"><label for="redDot">Red Dot da M416 (referência geral)</label><input id="redDot" type="number" min="0" max="100" step="1" value="50" inputmode="numeric"></div></div><div id="weaponResults"></div><p class="note">Os valores-base dos grupos de armas foram preservados do arquivo original. O Red Dot aceita de 0 a 100. Os resultados das armas podem variar de 0 a 300.</p></section>
+<section class="card"><h2>📤 Salvar e compartilhar</h2><p class="desc">Gere um link que abre este perfil com os mesmos valores.</p><div class="btnrow"><button class="primary" id="makeLink">Gerar link do perfil</button><button class="secondary" id="copyText">Copiar resumo</button></div><textarea id="sharelink" readonly placeholder="Seu link compartilhável aparecerá aqui."></textarea><div class="btnrow"><button class="secondary" id="shareNative">Compartilhar...</button><button class="secondary" id="reset">Restaurar exemplo</button></div><div id="status" role="status" aria-live="polite"></div></section>
 <footer>Calculadora de Bart • Projeto independente, não afiliado à Tencent ou Krafton.<br>Teste os valores no campo de treinamento e ajuste conforme sua preferência.</footer>
 </main>
 <script>
+'use strict';
 const scopes=['TPP','FPP','Red Dot','2x','3x','4x','6x','8x'];
-const weaponData=[
- ['M416 (Geral)',[263,244,50,36,29,21,15,11]],
- ['AKM / DP-28 / Groza',[263,244,55,38,31,22,15]],
- ['SCAR-L / QBZ / M249',[257,239,48,35,27,20,14]],
- ['AUG',[276,256,60,44,35,26,18]],
- ['FAMAS / M762 / ASM Abakan',[269,248,52,38,30,22,16,12]],
- ['Honey Badger / ACE-32',[276,256,55,40,31,23,16]],
- ['MK14',[268,236,47,34,27,20,14,10]]
-];
-const groups={camera:'camera',ads:'ads',gyroValues:'gyroValues',gyroAds:'gyroAds'};
-const defaults={
- camera:[120,120,50,35,25,20,15,10],
- ads:[100,100,45,32,24,18,12,8],
- gyroValues:[300,300,300,250,200,150,100,80],
- gyroAds:[300,300,300,250,200,150,100,80]
-};
+const weaponData=[['M416 (Geral)',[263,244,50,36,29,21,15,11]],['AKM / DP-28 / Groza',[263,244,55,38,31,22,15]],['SCAR-L / QBZ / M249',[257,239,48,35,27,20,14]],['AUG',[276,256,60,44,35,26,18]],['FAMAS / M762 / ASM Abakan',[269,248,52,38,30,22,16,12]],['Honey Badger / ACE-32',[276,256,55,40,31,23,16]],['MK14',[268,236,47,34,27,20,14,10]]];
+const groups=['camera','ads','gyroValues','gyroAds'];
+const defaults={camera:[120,120,50,35,25,20,15,10],ads:[100,100,45,32,24,18,12,8],gyroValues:[300,300,300,250,200,150,100,80],gyroAds:[300,300,300,250,200,150,100,80]};
 const $=id=>document.getElementById(id);
-function makeFields(id,values){
- $(id).innerHTML=scopes.map((s,i)=>`<div class="scope"><label for="${id}-${i}">${s}</label><input type="number" min="1" max="300" id="${id}-${i}" value="${values[i]}" inputmode="numeric"><small>1–300%</small></div>`).join('');
-}
-Object.entries(groups).forEach(([id])=>makeFields(id,defaults[id]));
-function readFields(id){return scopes.map((_,i)=>clamp(parseInt($(`${id}-${i}`).value,10)||1));}
-function clamp(v){return Math.max(1,Math.min(300,v));}
-function collect(){
- return {device:$('device').value,fps:$('fps').value,fingers:$('fingers').value,gyro:$('gyro').value,nickname:$('nickname').value,
- camera:readFields('camera'),ads:readFields('ads'),gyroValues:readFields('gyroValues'),gyroAds:readFields('gyroAds'),
- gyroAdsEnabled:$('gyroAdsEnabled').checked,redDot:clamp(parseInt($('redDot').value,10)||1)};
-}
-function apply(d){
- ['device','fps','fingers','gyro','nickname','gyroAdsEnabled','redDot'].forEach(k=>{if(d[k]!==undefined)$(k).type==='checkbox'?$(k).checked=!!d[k]:$(k).value=d[k]});
- Object.keys(groups).forEach(k=>{if(Array.isArray(d[k]))d[k].forEach((v,i)=>{if(i<8)$(`${k}-${i}`).value=clamp(+v||1)})});
- $('gyroAdsBlock').style.display=$('gyroAdsEnabled').checked?'block':'none';
- renderWeapons();saveLocal();
-}
-function renderWeapons(){
- const rd=clamp(parseInt($('redDot').value,10)||1);$('redDot').value=rd;
- $('weaponResults').innerHTML=weaponData.map(([name,arr])=>{
-  const vals=arr.map(v=>Math.min(300,Math.max(1,Math.round(v*rd/50))));
-  return `<details class="weapon"><summary>${name}</summary><div class="weapon-content"><div class="values">${vals.map((v,i)=>`<div class="val"><span>${scopes[i]}</span><b>${v}%</b></div>`).join('')}</div></div></details>`;
- }).join('');
-}
-function saveLocal(){try{localStorage.setItem('bart-profile-v1',JSON.stringify(collect()))}catch(e){}}
-function summary(){
- const d=collect();let t=`CALCULADORA DE BART — PUBG MOBILE\nPerfil: ${d.nickname||'Sem nome'}\nAparelho: ${d.device} | ${d.fps} | ${d.fingers} | Giroscópio: ${$('gyro').selectedOptions[0].text}\n\nCÂMERA\n`;
- t+=scopes.map((s,i)=>`${s}: ${d.camera[i]}%`).join('\n')+'\n\nADS\n'+scopes.map((s,i)=>`${s}: ${d.ads[i]}%`).join('\n');
- t+='\n\nGIROSCÓPIO\n'+scopes.map((s,i)=>`${s}: ${d.gyroValues[i]}%`).join('\n');
- if(d.gyroAdsEnabled)t+='\n\nGIROSCÓPIO ADS\n'+scopes.map((s,i)=>`${s}: ${d.gyroAds[i]}%`).join('\n');
- t+='\n\nARMAS (proporção da tabela original; Red Dot M416 '+d.redDot+'%)\n';
- weaponData.forEach(([n,a])=>{t+='\n'+n+'\n'+a.map((v,i)=>`${scopes[i]}: ${Math.min(300,Math.round(v*d.redDot/50))}%`).join(' | ')+'\n'});
- return t;
-}
+const clamp=n=>Math.max(1,Math.min(300,Math.round(n)));
+function makeFields(id,values){$(id).innerHTML=scopes.map((s,i)=>`<div class="scope"><label for="${id}-${i}">${s}</label><input type="number" min="1" max="300" step="1" id="${id}-${i}" value="${values[i]}" inputmode="numeric"><small>1–300%</small></div>`).join('');}
+groups.forEach(id=>makeFields(id,defaults[id]));
+function readFields(id){return scopes.map((_,i)=>{const el=$(`${id}-${i}`);const n=el.value.trim()===''?1:Number(el.value);return clamp(Number.isFinite(n)?n:1);});}
+function clampRedDot(n){return Math.max(0,Math.min(100,Math.round(n)));}
+function clampWeapon(n){return Math.max(0,Math.min(300,Math.round(n)));}
+function getRedDot(){const raw=$('redDot').value.trim();if(raw==='')return 50;const n=Number(raw);return clampRedDot(Number.isFinite(n)?n:50);}
+function collect(){return {device:$('device').value,fps:$('fps').value,fingers:$('fingers').value,gyro:$('gyro').value,nickname:$('nickname').value,camera:readFields('camera'),ads:readFields('ads'),gyroValues:readFields('gyroValues'),gyroAds:readFields('gyroAds'),gyroAdsEnabled:$('gyroAdsEnabled').checked,redDot:getRedDot()};}
+function saveLocal(){try{localStorage.setItem('bart-profile-v1',JSON.stringify(collect()));}catch(e){}}
+function renderWeapons(){const rd=getRedDot();$('weaponResults').innerHTML=weaponData.map(([name,arr])=>{const vals=arr.map(v=>clampWeapon(v*rd/50));return `<details class="weapon"><summary>${name}</summary><div class="weapon-content"><div class="values">${vals.map((v,i)=>`<div class="val"><span>${scopes[i]||'—'}</span><b>${v}%</b></div>`).join('')}</div></div></details>`;}).join('');}
+function apply(d){['device','fps','fingers','gyro','nickname'].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k];});if(d.gyroAdsEnabled!==undefined)$('gyroAdsEnabled').checked=!!d.gyroAdsEnabled;if(d.redDot!==undefined){const n=Number(d.redDot);$('redDot').value=clampRedDot(Number.isFinite(n)?n:50);}groups.forEach(k=>{if(Array.isArray(d[k]))d[k].slice(0,8).forEach((v,i)=>$(`${k}-${i}`).value=clamp(Number(v)||1));});$('gyroAdsBlock').hidden=!$('gyroAdsEnabled').checked;renderWeapons();}
+function summary(){const d=collect();let t=`CALCULADORA DE BART — PUBG MOBILE\nPerfil: ${d.nickname||'Sem nome'}\nAparelho: ${d.device} | ${d.fps} | ${d.fingers} | Giroscópio: ${$('gyro').selectedOptions[0].text}\n\nCÂMERA\n`;t+=scopes.map((s,i)=>`${s}: ${d.camera[i]}%`).join('\n')+'\n\nADS\n'+scopes.map((s,i)=>`${s}: ${d.ads[i]}%`).join('\n');t+='\n\nGIROSCÓPIO\n'+scopes.map((s,i)=>`${s}: ${d.gyroValues[i]}%`).join('\n');if(d.gyroAdsEnabled)t+='\n\nGIROSCÓPIO ADS\n'+scopes.map((s,i)=>`${s}: ${d.gyroAds[i]}%`).join('\n');t+=`\n\nARMAS (Red Dot M416: ${d.redDot}%)\n`;weaponData.forEach(([n,a])=>{t+=`\n${n}\n`+a.map((v,i)=>`${scopes[i]||'—'}: ${clampWeapon(v*d.redDot/50)}%`).join(' | ')+'\n';});return t;}
 function encode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function decode(s){const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes));}
-$('redDot').addEventListener('input',()=>{renderWeapons();saveLocal()});
-Object.keys(groups).forEach(id=>$(id).addEventListener('input',saveLocal));
-['device','fps','fingers','gyro','nickname','gyroAdsEnabled'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='gyroAdsEnabled')$('gyroAdsBlock').style.display=$(id).checked?'block':'none';saveLocal()}));
-$('makeLink').onclick=()=>{
- const url=new URL(location.href);url.hash='p='+encode(collect());$('sharelink').value=url.href;
- $('status').textContent='Link gerado. Copie ou use o botão Compartilhar.';
-};
-$('copyText').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('status').textContent='Resumo copiado.'}catch(e){$('sharelink').value=summary();$('sharelink').select();$('status').textContent='Selecione e copie o resumo.'}};
-$('shareNative').onclick=async()=>{const url=$('sharelink').value;if(!url){$('status').textContent='Gere o link primeiro.';return}if(navigator.share){try{await navigator.share({title:'Meu perfil — Calculadora de Bart',text:'Minha sensibilidade do PUBG Mobile:',url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);$('status').textContent='Link copiado para compartilhar.'}catch(e){$('status').textContent='Copie o link da caixa acima.'}}};
-$('reset').onclick=()=>{const d={device:'iPhone',fps:'120 FPS',fingers:'3 dedos',gyro:'off',nickname:'Exemplo',camera:defaults.camera,ads:defaults.ads,gyroValues:defaults.gyroValues,gyroAds:defaults.gyroAds,gyroAdsEnabled:true,redDot:50};apply(d);$('sharelink').value='';$('status').textContent='Exemplo restaurado.'};
-try{
- const hash=location.hash.startsWith('#p=')?location.hash.slice(3):null;
- if(hash)apply(decode(hash));
- else{const saved=localStorage.getItem('bart-profile-v1');if(saved)apply(JSON.parse(saved));else apply({device:'iPhone',fps:'120 FPS',fingers:'3 dedos',gyro:'off',nickname:'',...defaults,gyroAdsEnabled:true,redDot:50});}
-}catch(e){apply({device:'iPhone',fps:'120 FPS',fingers:'3 dedos',gyro:'off',...defaults,gyroAdsEnabled:true,redDot:50});$('status').textContent='Não foi possível abrir o perfil compartilhado; carregamos o exemplo.'}
+function decode(s){let b64=s.replace(/-/g,'+').replace(/_/g,'/');b64+='='.repeat((4-b64.length%4)%4);const bin=atob(b64);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes));}
+function setStatus(msg){$('status').textContent=msg;}
+$('redDot').addEventListener('input',()=>{renderWeapons();saveLocal();});
+groups.forEach(id=>$(id).addEventListener('input',saveLocal));
+['device','fps','fingers','gyro','nickname','gyroAdsEnabled'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='gyroAdsEnabled')$('gyroAdsBlock').hidden=!$(id).checked;saveLocal();}));
+$('makeLink').addEventListener('click',()=>{try{const url=new URL(location.href);url.hash='p='+encode(collect());$('sharelink').value=url.href;setStatus('Link gerado. Copie ou use o botão Compartilhar.');}catch(e){setStatus('Não foi possível gerar o link neste navegador.');}});
+$('copyText').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());setStatus('Resumo copiado.');}catch(e){$('sharelink').value=summary();$('sharelink').focus();$('sharelink').select();setStatus('O resumo está na caixa. Selecione e copie.');}});
+$('shareNative').addEventListener('click',async()=>{const url=$('sharelink').value;if(!url){setStatus('Gere o link primeiro.');return;}if(navigator.share){try{await navigator.share({title:'Meu perfil — Calculadora de Bart',text:'Minha sensibilidade do PUBG Mobile:',url});}catch(e){if(e.name!=='AbortError')setStatus('Não foi possível abrir o compartilhamento.');}}else{try{await navigator.clipboard.writeText(url);setStatus('Link copiado para compartilhar.');}catch(e){$('sharelink').focus();$('sharelink').select();setStatus('Selecione e copie o link da caixa acima.');}}});
+$('reset').addEventListener('click',()=>{apply({device:'iPhone',fps:'120 FPS',fingers:'3 dedos',gyro:'off',nickname:'Exemplo',...defaults,gyroAdsEnabled:true,redDot:50});$('sharelink').value='';setStatus('Exemplo restaurado.');saveLocal();});
+try{const hash=location.hash.startsWith('#p=')?location.hash.slice(3):'';if(hash){apply(decode(hash));setStatus('Perfil compartilhado carregado.');}else{const saved=localStorage.getItem('bart-profile-v1');if(saved)apply(JSON.parse(saved));else apply({device:'iPhone',fps:'120 FPS',fingers:'3 dedos',gyro:'off',nickname:'',...defaults,gyroAdsEnabled:true,redDot:50});}}catch(e){apply({device:'iPhone',fps:'120 FPS',fingers:'3 dedos',gyro:'off',...defaults,gyroAdsEnabled:true,redDot:50});setStatus('Não foi possível abrir o perfil salvo. Um exemplo foi carregado.');}
 renderWeapons();
 </script>
 </body>
