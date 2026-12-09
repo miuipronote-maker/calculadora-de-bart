@@ -19,8 +19,10 @@ h1{font-size:clamp(24px,6vw,32px);line-height:1.05;margin:0;font-weight:900}.sub
 .field{margin:0 0 12px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px}
 input[type=text],select,textarea{width:100%;min-height:44px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#100c0b;color:var(--text);font:inherit;outline:none}
 input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .tab{background:#140f0e;color:var(--muted);border:1px solid #3a2b26}.tab[aria-selected=true]{background:var(--accent);color:#1a0d08;border-color:var(--accent)}
+.subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:4px;background:#100c0b;border:1px solid var(--line);border-radius:13px}.subtabs[hidden]{display:none}
+.subtab{background:transparent;color:var(--muted);padding:11px 8px;font-size:13px;border-radius:9px}.subtab[aria-selected=true]{background:#3a2b26;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
 button{border:0;border-radius:11px;padding:13px 12px;font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation}
 .primary{background:var(--accent);color:#1a0d08}.secondary{background:#3a2b26;color:var(--text);border:1px solid #5a4338}
@@ -48,7 +50,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <body>
 <main class="wrap">
 <header class="hero">
-<img src="banner.gif" width="800" height="450" alt="Arte com a palavra BART em grafite, personagem de óculos escuros com arma, capacete e paraquedas do PUBG Mobile" decoding="async">
+<video src="banner.mp4" width="800" height="450" autoplay loop muted playsinline aria-label="Arte com a palavra BART em grafite, personagem de óculos escuros com arma, capacete e paraquedas do PUBG Mobile" style="display:block;width:100%;height:auto;pointer-events:none"></video>
+
 <div class="hero-text"><h1>Calculadora de Sensibilidade</h1><p class="subtitle">PUBG MOBILE • Converta sua sensibilidade</p></div>
 </header>
 
@@ -56,6 +59,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <h2>Calculadora de Sensibilidade</h2>
 <p class="desc" id="tabDesc"></p>
 <div class="tabs" role="tablist" id="tabs"></div>
+<div class="subtabs" role="tablist" id="subtabs" aria-label="Lente: Câmera ou Mirar" hidden></div>
 <div class="field" id="fOrigin"><label for="origin">Arma de Origem</label><select id="origin"></select></div>
 <div class="field" id="fScope"><label for="scope" id="lScope">Mira de origem</label><select id="scope"></select></div>
 <div class="field" id="fDest"><label for="dest">Arma de Destino</label><select id="dest"></select></div>
@@ -67,11 +71,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <div id="results"></div>
 
 <section class="card"><h2>📤 Compartilhar</h2><p class="desc">Copie o resultado para mandar no WhatsApp ou no grupo do time.</p>
-<div class="btnrow"><button class="primary" id="copyText">Copiar resumo</button><button class="secondary" id="shareNative">Compartilhar...</button></div>
+<div class="btnrow"><button class="primary" id="copyText" style="grid-column:1/-1">Copiar resumo</button></div>
 <textarea id="sharelink" readonly placeholder="O resumo aparece aqui quando precisar copiar manualmente."></textarea>
 <div class="btnrow"><button class="secondary" id="reset" style="grid-column:1/-1">Limpar</button></div><div id="status" role="status"></div></section>
 <p class="note">Os valores vêm de tabelas de referência por arma e são calculados por interpolação entre os pontos da tabela (fora dela, o cálculo extrapola). Sensibilidade é pessoal: use como ponto de partida e teste no treino.</p>
 <footer><div class="by">Criado por: <span>乃丹尺丅</span></div>Projeto independente, não afiliado à Tencent ou Krafton.</footer>
+
 </main>
 <script>
 
@@ -129,16 +134,19 @@ const TB={
  camera:{label:'Câmera',desc:'Sensibilidade de câmera da Lente (M416 Geral). Informe o Red Dot ou o TPP.',ph:'Ex: 45',vl:'Valor da Sensibilidade'},
  mirar:{label:'Mirar',desc:'Sensibilidade ao mirar da Lente. Informe o Red Dot do M416 (11 a 300).',ph:'Ex: 50',vl:'Red Dot do M416'}
 };
+const GR={lente:{label:'LENTE'},giro:{label:'GIROSCÓPIO'}},LS=['camera','mirar'],DEF='camera',grp=k=>k==='giro'?'giro':'lente';
 const $=id=>document.getElementById(id);
 const say=m=>{$('status').textContent=m;};
-let tab='giro',last=null;
+let tab=DEF,last=null,lastLente=DEF;
 function opts(sel,arr){sel.innerHTML=arr.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');}
 opts($('origin'),OP.map(o=>[o.nome,o.nome]));
 opts($('dest'),[['all','Todas as Armas']].concat(OP.map(o=>[o.nome,o.nome])));
-$('tabs').innerHTML=Object.keys(TB).map(k=>'<button type="button" class="tab" role="tab" data-tab="'+k+'">'+TB[k].label+'</button>').join('');
+$('tabs').innerHTML=Object.keys(GR).map(g=>'<button type="button" class="tab" role="tab" data-group="'+g+'">'+GR[g].label+'</button>').join('');
+$('subtabs').innerHTML=LS.map(k=>'<button type="button" class="subtab" role="tab" data-tab="'+k+'">'+TB[k].label+'</button>').join('');
 function setTab(k,clear){
- tab=k;const t=TB[k];
- document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));
+ tab=k;const t=TB[k],g=grp(k);if(g==='lente')lastLente=k;
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.group===g));
+ document.querySelectorAll('.subtab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));$('subtabs').hidden=g!=='lente';
  $('tabDesc').textContent=t.desc;$('value').placeholder=t.ph;$('lValue').textContent=t.vl;
  $('fOrigin').hidden=k!=='giro';$('fScope').hidden=k==='mirar';$('fDest').hidden=k==='camera';
  if(k==='giro'){$('lScope').textContent='Mira de origem';opts($('scope'),D.armas.miras_selecionaveis_na_origem.map(x=>[x,x]));}
@@ -168,18 +176,18 @@ function summary(){
  last.cards.forEach(c=>{t+='\n\n*'+c.name+'*\n'+c.vals.map((x,i)=>x==null?null:SCL[i]+': '+x).filter(Boolean).join(' | ');});
  return t;
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){setTab(b.dataset.tab,true);save();}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b){setTab(b.dataset.group==='giro'?'giro':lastLente,true);save();}});
+$('subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){setTab(b.dataset.tab,true);save();}});
 $('calc').onclick=calc;
 $('value').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calc();}});
 ['origin','dest','scope'].forEach(id=>$(id).addEventListener('change',()=>{save();if(readState().value>0)calc();}));
 $('copyText').onclick=async()=>{const t=summary();if(!t){say('Calcule primeiro.');return;}try{await navigator.clipboard.writeText(t);say('Resumo copiado.');}catch(e){$('sharelink').value=t;$('sharelink').select();say('Selecione e copie o resumo.');}};
-$('shareNative').onclick=async()=>{const t=summary();if(!t){say('Calcule primeiro.');return;}if(navigator.share){try{await navigator.share({title:'Calculadora de Sensibilidade',text:t});return;}catch(e){if(e&&e.name==='AbortError')return;}}$('copyText').click();};
-$('reset').onclick=()=>{fill({tab:'giro',origin:OP[0].nome,dest:'all',scope:'Red Dot',value:''});$('sharelink').value='';save();say('Calculadora limpa.');};
+$('reset').onclick=()=>{fill({tab:DEF,origin:OP[0].nome,dest:'all',scope:'Red Dot',value:''});$('sharelink').value='';save();say('Calculadora limpa.');};
 try{
  const sv=localStorage.getItem('pubg-sens-calc-v3'),d=sv&&JSON.parse(sv);
- if(d&&fill(d)){if(readState().value>0)calc();}else setTab('giro',true);
-}catch(e){setTab('giro',true);}
-if(!document.querySelector('.tab[aria-selected=true]'))setTab('giro',true);
+ if(d&&fill(d)){if(readState().value>0)calc();}else setTab(DEF,true);
+}catch(e){setTab(DEF,true);}
+if(!document.querySelector('.tab[aria-selected=true]'))setTab(DEF,true);
 
 </script>
 </body>
