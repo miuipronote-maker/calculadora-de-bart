@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <h2>Calculadora de Sensibilidade</h2>
 <p class="desc" id="tabDesc"></p>
 <div class="tabs" role="tablist" id="tabs"></div>
-<div class="subtabs" role="tablist" id="subtabs" aria-label="Lente: Câmera ou Mirar" hidden></div>
+<div class="subtabs" role="tablist" id="subtabs" aria-label="Lente: Câmera ou Ao mirar" hidden></div>
 <div class="field" id="fOrigin"><label for="origin">Arma de Origem</label><select id="origin"></select></div>
 <div class="field" id="fScope"><label for="scope" id="lScope">Mira de origem</label><select id="scope"></select></div>
 <div class="field" id="fDest"><label for="dest">Arma de Destino</label><select id="dest"></select></div>
@@ -126,13 +126,13 @@ function compute(s){
  let cs=[card('M416 (GERAL)',m,null,'base')].concat(D.mirar.ordem_grupos.map(g=>card(g,cap(grupo(MA[g],v),L.mirar.resultado_max),m,'')));
  if(s.dest!=='all')cs=cs.filter(c=>c.name==='M416 (GERAL)'?s.dest==='M416 (GERAL)':inG(c.name,s.dest));
  if(!cs.length)return E('Essa arma não tem tabela própria ao mirar. Escolha outra arma ou Todas as Armas.');
- return {title:'Mirar | Red Dot M416 = '+v,head:'',cards:cs};
+ return {title:'Ao mirar | Red Dot M416 = '+v,head:'',cards:cs};
 }
 /*UI*/
 const TB={
  giro:{label:'Giroscópio',desc:'Converte a sensibilidade do giroscópio entre armas e miras.',ph:'Ex: 300',vl:'Valor da Sensibilidade (até 400)'},
  camera:{label:'Câmera',desc:'Sensibilidade de câmera da Lente (M416 Geral). Informe o Red Dot ou o TPP.',ph:'Ex: 45',vl:'Valor da Sensibilidade'},
- mirar:{label:'Mirar',desc:'Sensibilidade ao mirar da Lente. Informe o Red Dot do M416 (11 a 300).',ph:'Ex: 50',vl:'Red Dot do M416'}
+ mirar:{label:'Ao mirar',desc:'Sensibilidade ao mirar da Lente. Informe o Red Dot do M416 (11 a 300).',ph:'Ex: 50',vl:'Red Dot do M416'}
 };
 const GR={lente:{label:'LENTE'},giro:{label:'GIROSCÓPIO'}},LS=['camera','mirar'],DEF='camera',grp=k=>k==='giro'?'giro':'lente';
 const $=id=>document.getElementById(id);
