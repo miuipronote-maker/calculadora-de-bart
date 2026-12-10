@@ -213,6 +213,11 @@ E('copyText').onclick=async()=>{
 };
 E('reset').onclick=()=>{resetForm();sync();setStatus('Campos limpos.')};
 sync();
+// Retoma o banner quando o celular ou o navegador pausa o vídeo.
+const banner=document.querySelector('video');
+const tocarBanner=()=>{if(!document.hidden&&banner.paused){banner.muted=true;const p=banner.play();if(p)p.catch(()=>{})}};
+['visibilitychange','focus','pageshow','touchstart','click','scroll'].forEach(ev=>(ev==='visibilitychange'?document:window).addEventListener(ev,tocarBanner,{passive:true}));
+setInterval(tocarBanner,3000);
 </script>
 </body>
 </html>
