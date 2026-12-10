@@ -67,7 +67,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <div class="field" id="fOrigin"><label for="origin">Arma de Origem</label><select id="origin"></select></div>
 <div class="field" id="fScope"><label for="scope" id="lScope">Mira de origem</label><select id="scope"></select></div>
 <div class="field" id="fDest"><label for="dest">Arma de Destino</label><select id="dest"></select></div>
-<div class="field"><label for="value" id="lValue">Valor da Sensibilidade</label><input id="value" type="text" inputmode="decimal" autocomplete="off"></div>
+<div class="field"><label for="value" id="lValue">Valor da Sensibilidade</label><input id="value" type="text" inputmode="decimal" autocomplete="off" placeholder="Digite sua sensibilidade"></div>
 <label class="toggle" id="fAccel"><span>Aceleração de deslize horizontal</span><input type="checkbox" id="accel" role="switch"><span class="sw" aria-hidden="true"></span></label>
 <button type="button" class="primary" id="calc" style="width:100%">Calcular</button>
 <div id="warn" class="note warn" role="status"></div>
@@ -116,7 +116,7 @@ function inv(rows,c,v){
   const a=rows[k],b=rows[k+1];return a[c]===b[c]?a[0]:a[0]+(b[0]-a[0])*(v-a[c])/(b[c]-a[c]);
 }
 const LMG={'M416 (GERAL)':MG,...MA},LGI={'M416':GG,...GI};
-const E=id=>document.getElementById(id),S={tab:'lente',sub:'mirar',origin:'M416 (GERAL)',dest:'ALL',scope:'Mira Ponto Vermelho',value:'50',accel:false};
+const E=id=>document.getElementById(id),S={tab:'lente',sub:'mirar',origin:'M416 (GERAL)',dest:'ALL',scope:'Mira Ponto Vermelho',value:'',accel:false};
 const TABS=[{id:'lente',label:'Lente'},{id:'giro',label:'Giroscópio'}];
 const SUBS={lente:[{id:'camera',label:'Câmera'},{id:'mirar',label:'Ao mirar'}],giro:[{id:'giro',label:'Giro'},{id:'giro_mirar',label:'Giro ao mirar'}]};
 const DESCS={camera:'Câmera livre e sem atirar (Lente). Só M416 (Geral).',mirar:'Disparo / ADS (Lente). Converte entre grupos de armas.',giro:'Movimento livre do giroscópio (sem atirar). Só M416 (Geral).',giro_mirar:'Giroscópio ao atirar / ADS (converte entre armas).'};
@@ -143,9 +143,9 @@ let lastOutput='',statusTimer=null;
 function setStatus(m,err){const el=E('status');el.textContent=m;el.style.color=err?'#ff9a7a':'var(--good)';clearTimeout(statusTimer);if(m)statusTimer=setTimeout(()=>el.textContent='',2600)}
 function fillSelect(el,items,val){el.replaceChildren(...items.map(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o}));el.value=val}
 function renderTabs(){
-  E('tabs').replaceChildren(...TABS.map(t=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',S.tab===t.id);b.textContent=t.label;b.onclick=()=>{const prev=S.tab==='lente'?'50':'300';S.tab=t.id;S.sub=SUBS[t.id][1].id;S.origin=t.id==='lente'?'M416 (GERAL)':'M416';S.dest='ALL';if(S.value===prev)S.value=t.id==='lente'?'50':'300';sync()};return b}));
+  E('tabs').replaceChildren(...TABS.map(t=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',S.tab===t.id);b.textContent=t.label;b.onclick=()=>{S.tab=t.id;S.sub=SUBS[t.id][1].id;resetForm();sync()};return b}));
   const subEl=E('subtabs');subEl.hidden=false;
-  subEl.replaceChildren(...SUBS[S.tab].map(sb=>{const b=document.createElement('button');b.type='button';b.className='subtab';b.setAttribute('role','tab');b.setAttribute('aria-selected',S.sub===sb.id);b.textContent=sb.label;b.onclick=()=>{S.sub=sb.id;sync()};return b}));
+  subEl.replaceChildren(...SUBS[S.tab].map(sb=>{const b=document.createElement('button');b.type='button';b.className='subtab';b.setAttribute('role','tab');b.setAttribute('aria-selected',S.sub===sb.id);b.textContent=sb.label;b.onclick=()=>{S.sub=sb.id;resetForm();sync()};return b}));
   E('tabDesc').textContent=DESCS[S.sub];
 }
 function syncControls(){
@@ -195,19 +195,22 @@ function render(calc){
   entries.forEach(([k,d],idx)=>res.appendChild(card(k,d,idx===0)));
   lastOutput=buildSummary(calc);E('sharelink').value=lastOutput;
 }
-function sync(){renderTabs();syncControls();render(calcState(S))}
+function clearResults(){E('results').replaceChildren();E('warn').textContent='';E('sharelink').value='';lastOutput='';setStatus('')}
+function resetForm(){S.origin=S.tab==='lente'?'M416 (GERAL)':'M416';S.dest='ALL';S.scope='Mira Ponto Vermelho';S.value='';S.accel=false}
+function sync(){renderTabs();syncControls();clearResults()}
 E('origin').onchange=e=>{S.origin=e.target.value;sync()};
-E('dest').onchange=e=>{S.dest=e.target.value;render(calcState(S))};
-E('scope').onchange=e=>{S.scope=e.target.value;render(calcState(S))};
-E('value').oninput=e=>{S.value=e.target.value;render(calcState(S))};
-E('accel').onchange=e=>{S.accel=e.target.checked;render(calcState(S))};
+E('dest').onchange=e=>{S.dest=e.target.value;clearResults()};
+E('scope').onchange=e=>{S.scope=e.target.value;clearResults()};
+E('value').oninput=e=>{S.value=e.target.value;clearResults()};
+E('accel').onchange=e=>{S.accel=e.target.checked;clearResults()};
 E('calc').onclick=()=>render(calcState(S));
+E('value').onkeydown=e=>{if(e.key==='Enter')E('calc').click()};
 E('copyText').onclick=async()=>{
   if(!lastOutput)return setStatus('Nada para copiar ainda.',true);
   try{await navigator.clipboard.writeText(lastOutput);setStatus('Resumo copiado com sucesso!')}
   catch{const t=E('sharelink');t.focus();t.select();setStatus('Selecione e copie o texto abaixo.',true)}
 };
-E('reset').onclick=()=>{S.value=S.tab==='lente'?'50':'300';S.accel=false;sync();setStatus('Valores restaurados.')};
+E('reset').onclick=()=>{resetForm();sync();setStatus('Campos limpos.')};
 sync();
 </script>
 </body>
