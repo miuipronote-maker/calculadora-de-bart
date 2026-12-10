@@ -26,7 +26,13 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
 button{border:0;border-radius:11px;padding:13px 12px;font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation}
 .primary{background:var(--accent);color:#1a0d08}.secondary{background:#3a2b26;color:var(--text);border:1px solid #5a4338}
-.toggle{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;margin:4px 0 12px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#100c0b;cursor:pointer}.toggle input{width:19px;height:19px;accent-color:var(--accent)}
+.toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin:4px 0 12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#100c0b;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}.toggle input:focus{outline:0;border-color:transparent}
+.sw{position:relative;flex:none;width:56px;height:30px;border-radius:999px;background:#3a2b26;box-shadow:inset 0 0 0 1px #5a4338;transition:background .2s ease,box-shadow .2s ease}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);box-shadow:0 1px 3px #0006;transition:transform .2s ease,background .2s ease}
+.toggle input:checked+.sw{background:var(--accent);box-shadow:none}.toggle input:checked+.sw::after{transform:translateX(26px);background:#100c0b}
+.toggle input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
 .toggle[hidden]{display:none}
 .res{display:grid;gap:6px}.r{display:flex;justify-content:space-between;align-items:center;background:#140f0e;border-radius:9px;padding:10px 12px;border:1px solid transparent}
 .r b{color:#ffc933;font-size:18px}.r.lim{border-color:var(--accent)}.r i{font-style:normal;display:inline-block;width:16px;height:16px;line-height:14px;text-align:center;border:1px solid var(--muted);border-radius:50%;font-size:10px;margin-left:6px;cursor:help}
@@ -50,7 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <body>
 <main class="wrap">
 <header class="hero">
-<video src="banner.mp4" width="800" height="450" autoplay loop muted playsinline style="display:block;width:100%;height:auto;pointer-events:none"></video>
+<video src="banner.mp4" width="800" height="438" autoplay loop muted playsinline aria-label="Arte com a palavra BART em grafite, personagem de óculos escuros com arma, capacete e paraquedas do PUBG Mobile" style="display:block;width:100%;height:auto;pointer-events:none"></video>
 <div class="hero-text"><h1>Calculadora de Sensibilidade</h1><p class="subtitle">PUBG MOBILE • Converta sua sensibilidade</p></div>
 </header>
 <section class="card">
@@ -62,7 +68,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <div class="field" id="fScope"><label for="scope" id="lScope">Mira de origem</label><select id="scope"></select></div>
 <div class="field" id="fDest"><label for="dest">Arma de Destino</label><select id="dest"></select></div>
 <div class="field"><label for="value" id="lValue">Valor da Sensibilidade</label><input id="value" type="text" inputmode="decimal" autocomplete="off"></div>
-<label class="toggle" id="fAccel"><input type="checkbox" id="accel"><span>Aceleração de deslize horizontal</span></label>
+<label class="toggle" id="fAccel"><span>Aceleração de deslize horizontal</span><input type="checkbox" id="accel" role="switch"><span class="sw" aria-hidden="true"></span></label>
 <button type="button" class="primary" id="calc" style="width:100%">Calcular</button>
 <div id="warn" class="note warn" role="status"></div>
 </section>
@@ -121,7 +127,7 @@ function compute(s){
   if(t<L.giroscopio.t_minimo)return E('Valor baixo demais para essa arma e mira. Use um valor maior.');
   const ov=gyroVals(og,t);
   const gs=s.tab==='giro'?['M416']:(s.dest==='all'?D.armas.ordem_cartoes_resultado:[OP.find(o=>o.nome===s.dest).grupo_giroscopio]);
-  const lbl=s.tab==='giro'?'Giro':'Giro ao Mirar';
+  const lbl=s.tab==='giro'?'Giro':'Giro ao mirar';
   return {title:lbl+' | '+(s.tab==='giro'?'M416':s.origin)+' · '+s.scope+' = '+v,head:'Red Dot equivalente do M416: '+Math.round(t)+'.',cards:gs.map(g=>card(D.armas.nome_exibicao_grupo[g],gyroVals(g,t),ov,g===og?'origem':''))};
  }
  if(s.tab==='camera'){
@@ -142,7 +148,7 @@ const TB={
  camera:{label:'Câmera',desc:'Sensibilidade de câmera da Lente (M416 Geral). Informe o Red Dot ou o TPP.',ph:'Ex: 45',vl:'Valor da Sensibilidade'},
  mirar:{label:'Ao mirar',desc:'Sensibilidade ao mirar da Lente. Informe o Red Dot do M416 (11 a 300).',ph:'Ex: 50',vl:'Red Dot do M416'},
  giro:{label:'Giro',desc:'Giroscópio ativo quando você move o aparelho sem atirar (Sensi Geral M416).',ph:'Ex: 300',vl:'Valor da Sensibilidade (até 400)'},
- giro_mirar:{label:'Giro ao Mirar',desc:'Giroscópio ativo quando você move o aparelho ao mirar/atirar (todas as armas).',ph:'Ex: 300',vl:'Valor da Sensibilidade (até 400)'}
+ giro_mirar:{label:'Giro ao mirar',desc:'Giroscópio ativo quando você move o aparelho ao mirar/atirar (todas as armas).',ph:'Ex: 300',vl:'Valor da Sensibilidade (até 400)'}
 };
 const GR={lente:{label:'LENTE',subs:['camera','mirar']},giro:{label:'GIROSCÓPIO',subs:['giro','giro_mirar']}};
 const DEF='camera',grp=k=>k.startsWith('giro')?'giro':'lente';
