@@ -197,7 +197,8 @@ function render(calc){
 }
 function clearResults(){E('results').replaceChildren();E('warn').textContent='';E('sharelink').value='';lastOutput='';setStatus('')}
 function resetForm(){S.origin=S.tab==='lente'?'M416 (GERAL)':'M416';S.dest='ALL';S.scope='Mira Ponto Vermelho';S.value='';S.accel=false}
-function sync(){renderTabs();syncControls();clearResults()}
+const EXEMPLOS={camera:'Ex: 45',mirar:'Ex: 50',giro:'Ex: 300',giro_mirar:'Ex: 300'};
+function sync(){renderTabs();syncControls();E('value').placeholder=EXEMPLOS[S.sub];clearResults()}
 E('origin').onchange=e=>{S.origin=e.target.value;sync()};
 E('dest').onchange=e=>{S.dest=e.target.value;clearResults()};
 E('scope').onchange=e=>{S.scope=e.target.value;clearResults()};
