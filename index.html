@@ -78,10 +78,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
 <textarea id="sharelink" readonly placeholder="O resumo aparece aqui quando precisar copiar manualmente."></textarea>
 <div class="btnrow"><button class="secondary" id="reset" style="grid-column:1/-1">Limpar</button></div><div id="status" role="status"></div></section>
 <p class="note">Os valores vêm de tabelas de referência por arma e são calculados por interpolação entre os pontos da tabela (fora dela, o cálculo extrapola). Sensibilidade é pessoal: use como ponto de partida e teste no treino.</p>
-<footer><div class="by">Criado por: <span>乃丹尺丅</span></div>Projeto independente, não afiliado à Tencent ou Krafton.<div style="margin-top:4px;opacity:.75">Versão <span id="appVersion">2.0.1</span></div></footer>
+<footer><div class="by">Criado por: <span>乃丹尺丅</span></div>Projeto independente, não afiliado à Tencent ou Krafton.<div id="verBox" hidden style="margin-top:4px;opacity:.75">Versão <span id="appVersion">2.1.1</span></div></footer>
 </main>
 <script>
 'use strict';
+// A versão só aparece dentro do aplicativo (APK/IPA); no site fica oculta.
+if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.getElementById('verBox').hidden=false;
 const D={"descricao":"Dados de cálculo da Calculadora de Sensibilidade (PUBG Mobile). Todas as tabelas vêm do artefato original, sem alterações. null = valor inexistente para a mira.","giroscopio":{"descricao":"Giroscópio e Giroscópio ao mirar. Cada linha de geral: [Red Dot, TPP, FPP, 2x, 3x, 4x, 6x, 8x]. Cada linha de armas_individuais: [Red Dot M416 (ponto), TPP, FPP, Red Dot, 2x, 3x, 4x, 6x, 8x].","geral_m416":{"colunas":["Red Dot","TPP","FPP","2x","3x","4x","6x","8x"],"pontos":[[29,31,30,22,17,13,10,8],[46,49,47,35,27,21,16,12],[73,78,75,55,42,33,25,19],[102,109,105,78,59,46,35,27],[128,137,132,98,74,58,44,33],[146,156,150,111,85,66,50,38],[172,184,177,131,100,77,58,45],[204,218,210,155,118,92,69,53],[247,264,254,188,143,111,84,64],[277,296,285,211,161,125,94,72],[294,315,303,223,171,132,100,76],[300,321,309,228,174,135,102,78],[304,325,313,231,176,137,103,79],[316,338,325,240,183,142,107,82],[338,362,348,257,196,152,115,88],[363,388,374,276,211,163,123,94],[379,406,390,288,220,171,129,99],[400,428,412,304,232,180,136,104]]},"armas_individuais":{"colunas":["Red Dot M416 (ponto)","TPP","FPP","Red Dot","2x","3x","4x","6x","8x"],"grupos":{
 "AKM / DP-28 / GROZA":[[125,140,134,129,98,75,59,46,null],[133,149,142,137,104,79,63,49,null],[157,176,168,162,123,94,74,58,null],[183,205,196,189,143,109,87,68,null],[190,213,203,196,149,113,90,70,null],[244,274,261,251,191,146,115,90,null],[294,330,315,303,230,176,139,109,null],[300,337,321,309,235,179,142,111,null],[304,342,326,313,238,182,144,112,null],[328,369,352,338,257,196,155,121,null],[357,401,383,368,280,213,169,132,null],[381,428,408,392,298,228,180,141,null],[394,443,422,406,309,235,186,146,null],[400,450,429,412,313,239,189,148,null]],
 "SCAR-L":[[125,122,118,117,82,60,50,41,null],[133,129,126,125,87,63,54,43,null],[157,153,149,147,103,75,63,51,null],[183,178,173,171,120,87,74,60,null],[190,185,180,178,125,91,77,62,null],[244,238,231,229,160,116,98,80,null],[294,286,278,275,193,140,119,96,null],[300,292,284,281,197,143,121,98,null],[304,296,288,285,200,145,123,99,null],[328,319,310,307,215,156,132,107,null],[357,348,338,334,234,170,144,117,null],[381,371,361,357,250,182,154,124,null],[394,384,373,369,259,188,159,129,null],[400,389,379,375,263,191,161,131,null]],
@@ -105,7 +107,7 @@ const seg=(xs,t)=>{for(let i=0;i<xs.length-1;i++)if(t<=xs[i+1])return i;return x
 const lerp=(t,x1,y1,x2,y2)=>Math.round(y1+(y2-y1)*(t-x1)/(x2-x1));
 const ia=(rows,t)=>{const i=seg(rows.map(r=>r[0]),t),a=rows[i],b=rows[i+1];return a.map((v,k)=>v==null||b[k]==null?null:lerp(t,a[0],v,b[0],b[k]))};
 const cap=(r,m)=>r.map(x=>x==null?null:Math.min(m,x));
-const geral=(rows,t)=>{const r=ia(rows,t);return MAP.map(c=>r[c])};
+const geral=(rows,t)=>{const r=ia(rows,t);return SC.map(n=>r[MAP[n]])};
 const grupo=(rows,t)=>ia(rows,t).slice(1);
 function inv(rows,c,v){
   const ok=[];for(let i=0;i<rows.length-1;i++)if(rows[i][c]!=null&&rows[i+1][c]!=null)ok.push(i);
@@ -115,7 +117,7 @@ function inv(rows,c,v){
 }
 const LMG={'M416 (GERAL)':MG,...MA},LGI={'M416':GG,...GI};
 const E=id=>document.getElementById(id),S={tab:'lente',sub:'mirar',origin:'M416 (GERAL)',dest:'ALL',scope:'Mira Ponto Vermelho',value:'50',accel:false};
-const TABS=[{id:'lente',label:'Sensibilidade da Lente'},{id:'giro',label:'Giroscópio'}];
+const TABS=[{id:'lente',label:'Lente'},{id:'giro',label:'Giroscópio'}];
 const SUBS={lente:[{id:'camera',label:'Câmera'},{id:'mirar',label:'Ao mirar'}],giro:[{id:'giro',label:'Giro'},{id:'giro_mirar',label:'Giro ao mirar'}]};
 const DESCS={camera:'Câmera livre e sem atirar (Lente). Só M416 (Geral).',mirar:'Disparo / ADS (Lente). Converte entre grupos de armas.',giro:'Movimento livre do giroscópio (sem atirar). Só M416 (Geral).',giro_mirar:'Giroscópio ao atirar / ADS (converte entre armas).'};
 const TIPS={'3ª Pessoa sem mira':'Base do cálculo — define as outras miras.','1ª Pessoa sem mira':'Base do cálculo — define as outras miras.'};
